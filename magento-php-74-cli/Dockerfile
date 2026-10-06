@@ -1,5 +1,9 @@
 FROM php:7.4-cli
 
+# php:7.4-cli is based on Debian bullseye, which has reached end of life and
+# been moved from deb.debian.org to archive.debian.org.
+RUN sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list
+
 RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
 
 RUN apt-get update && apt-get install -y \
