@@ -15,6 +15,7 @@ All images are published to the GitHub Container Registry under `ghcr.io/humanel
 | `8.2-cli` | `php:8.2-cli` | 2.6.6    | `magento-php-82-cli/` |
 | `8.3-cli` | `php:8.3-cli` | 2.6.6    | `magento-php-83-cli/` |
 | `8.4-cli` | `php:8.4-cli` | 2.6.6    | `magento-php-84-cli/` |
+| `8.5-cli` | `php:8.5-cli` | 2.9.8    | `magento-php-85-cli/` |
 
 Images are built for `linux/amd64` only.
 
@@ -22,7 +23,7 @@ Images are built for `linux/amd64` only.
 
 Every image includes:
 
-- **PHP extensions Magento needs:** `bcmath`, `bz2`, `calendar`, `exif`, `gd` (with FreeType, JPEG and WebP), `gettext`, `intl`, `mbstring`, `mysqli`, `opcache`, `pcntl`, `pdo_mysql`, `soap`, `sockets`, `sodium`, `sysvmsg`, `sysvsem`, `sysvshm`, `xsl`, `zip`, plus `imagick`, `redis` and `ssh2` from PECL. The 8.x images also include `ftp`.
+- **PHP extensions Magento needs:** `bcmath`, `bz2`, `calendar`, `exif`, `gd` (with FreeType, JPEG and WebP), `gettext`, `intl`, `mbstring`, `mysqli`, `opcache`, `pcntl`, `pdo_mysql`, `soap`, `sockets`, `sodium`, `sysvmsg`, `sysvsem`, `sysvshm`, `xsl`, `zip`, plus `imagick`, `redis` and `ssh2` from PECL. The 8.x images also include `ftp`. OPcache is built into PHP itself from 8.5 on, so the `8.5-cli` image has it without installing it separately.
 - **Composer**, at the version listed above.
 - **Node.js 18**, from NodeSource, for frontend tooling such as Grunt, Hyvä/Tailwind builds and other npm-based asset pipelines.
 - **CLI utilities:** `git`, `rsync`, `zip`/`gzip`, `default-mysql-client`, `vim`, `lsof`, `procps`, `cron`, `msmtp`, `mailutils`.
@@ -70,7 +71,8 @@ Each image except `7.4-cli` has its own workflow in `.github/workflows/`. A work
 
 - **Weekly schedule:** every Sunday at 00:00 UTC, so the images pick up upstream base image, security and PECL updates.
 - **Push to the image's directory:** for example, changes under `magento-php-83-cli/`.
-- **Force-build tags:** pushing the tag `force-build` rebuilds every image, and `force-build-<version>` (for example `force-build-8.3`) rebuilds one image.
+- **Manual run:** start a workflow by hand, from the Actions tab (**Run workflow**) or with the GitHub CLI, for example `gh workflow run "Build PHP 8.3 CLI Image"`. Use this to publish a base image's security release before the next weekly build. Each run rebuilds without a layer cache, so it picks up the newest `php:X.Y-cli` base.
+- **Force-build tags:** pushing the tag `force-build` rebuilds every image, and `force-build-<version>` (for example `force-build-8.3`) rebuilds one image. A tag that already exists has to be deleted and pushed again before it triggers another build, so a manual run is usually easier.
 
 To publish a manual rebuild of the frozen 7.4 image, build it locally and push it to `ghcr.io/humanelement/magento-php:7.4-cli` with a token that has `write:packages` permission.
 

@@ -8,6 +8,7 @@ on:
     tags:
       - force-build
       - force-build-8.1
+  workflow_dispatch:
 permissions:
   contents: read
   packages: write
